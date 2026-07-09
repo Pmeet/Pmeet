@@ -10,15 +10,28 @@ export type Sql = ReturnType<typeof postgres>;
  */
 const globalForDb = globalThis as unknown as { __sql?: Sql | null };
 
+/**
+ * Supabase's transaction-mode pooler (port 6543, host "…pooler.supabase.com")
+ * and other pgbouncer transaction poolers do not support prepared statements,
+ * which the postgres.js driver uses by default. Detect that and disable them.
+ */
+function isTransactionPooler(url: string): boolean {
+  return url.includes(":6543") || url.includes("pooler.supabase") || url.includes("pgbouncer=true");
+}
+
 export function getSql(): Sql | null {
   if (!config.databaseUrl) return null;
   if (globalForDb.__sql === undefined) {
-    globalForDb.__sql = postgres(config.databaseUrl, {
+    const url = config.databaseUrl;
+    const local = url.includes("localhost") || url.includes("127.0.0.1");
+    globalForDb.__sql = postgres(url, {
       max: 5,
       idle_timeout: 20,
       connect_timeout: 10,
       // Supabase/Neon pooled connections require SSL; local Postgres may not.
-      ssl: config.databaseUrl.includes("localhost") ? undefined : "require",
+      ssl: local ? undefined : "require",
+      // Required for pgbouncer transaction-mode pooling (Supabase :6543).
+      prepare: isTransactionPooler(url) ? false : undefined,
     });
   }
   return globalForDb.__sql ?? null;

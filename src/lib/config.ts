@@ -1,9 +1,38 @@
 /**
+ * Resolve the Postgres connection string. We read DATABASE_URL first (explicit
+ * opt-in), then fall back to the env var names the Supabase and Vercel Postgres
+ * integrations set automatically — so "connect Supabase in the dashboard" is
+ * enough, with no manual DATABASE_URL needed.
+ *
+ * Preference order favours a POOLED connection for the serverless runtime;
+ * `databaseDirectUrl` prefers a DIRECT (non-pooled) connection for DDL/migrations.
+ */
+function resolveDatabaseUrl(): string {
+  return (
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_PRISMA_URL || // Supabase/Vercel: pooled, pgbouncer
+    process.env.POSTGRES_URL || // Supabase/Vercel: pooled (transaction mode)
+    process.env.POSTGRES_URL_NON_POOLING || // direct fallback
+    ""
+  );
+}
+
+function resolveDirectDatabaseUrl(): string {
+  return (
+    process.env.DATABASE_URL_UNPOOLED ||
+    process.env.POSTGRES_URL_NON_POOLING || // Supabase/Vercel: direct (5432)
+    resolveDatabaseUrl()
+  );
+}
+
+/**
  * All external source URLs come from environment variables so sources can be
  * swapped without code changes. Defaults point at free/official endpoints.
  */
 export const config = {
-  databaseUrl: process.env.DATABASE_URL || "",
+  databaseUrl: resolveDatabaseUrl(),
+  /** Direct (non-pooled) connection, preferred for schema DDL. */
+  databaseDirectUrl: resolveDirectDatabaseUrl(),
   amfiNavUrl:
     process.env.AMFI_NAV_URL || "https://portal.amfiindia.com/spages/NAVAll.txt",
   nseIndexUrl:
