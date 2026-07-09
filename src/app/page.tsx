@@ -89,14 +89,16 @@ function MoverCard({
   items: { href: string; label: string; sub: string; value: string; delta: number | null }[];
 }) {
   return (
-    <div className="rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
+    // min-w-0 lets the card shrink below its truncated (nowrap) content,
+    // otherwise long fund names force the grid column past the phone viewport.
+    <div className="min-w-0 rounded-lg border border-zinc-200 p-4 dark:border-zinc-800">
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-zinc-500">{title}</h2>
       {items.length === 0 && <p className="text-sm text-zinc-500">No data yet.</p>}
       <ul className="space-y-2.5">
         {items.map((item) => (
-          <li key={item.href + item.label}>
+          <li key={item.href + item.label} className="min-w-0">
             <Link href={item.href} className="flex items-baseline justify-between gap-3">
-              <span className="min-w-0">
+              <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium">{item.label}</span>
                 <span className="block truncate text-xs text-zinc-500">{item.sub}</span>
               </span>

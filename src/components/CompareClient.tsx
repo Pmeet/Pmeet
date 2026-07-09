@@ -191,12 +191,15 @@ function CompareTable({
     <div className="mb-8">
       <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-zinc-500">{title}</h2>
       <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-        <table className="w-full min-w-[560px] text-sm">
+        <table className="w-full text-sm">
           <thead className="bg-zinc-100 dark:bg-zinc-900">
             <tr>
-              <th className="w-40 px-3 py-2.5 text-left text-xs uppercase text-zinc-500">Metric</th>
+              {/* Sticky metric column keeps horizontal scrolling readable on phones */}
+              <th className="sticky left-0 z-10 w-28 bg-zinc-100 px-3 py-2.5 text-left text-xs uppercase text-zinc-500 sm:w-40 dark:bg-zinc-900">
+                Metric
+              </th>
               {columns.map((c, i) => (
-                <th key={i} className="px-3 py-2.5 text-left align-top">
+                <th key={i} className="min-w-36 px-3 py-2.5 text-left align-top sm:min-w-44">
                   <span className="block max-w-48 whitespace-normal font-semibold leading-snug">{c}</span>
                   <button onClick={() => onRemove(i)} className="mt-1 text-xs font-normal text-zinc-400 hover:text-rose-600">
                     remove
@@ -211,7 +214,7 @@ function CompareTable({
               const best = nums.length > 1 ? Math.max(...nums) : null;
               return (
                 <tr key={label} className="border-t border-zinc-100 dark:border-zinc-800">
-                  <td className="px-3 py-2.5 text-zinc-500">
+                  <td className="sticky left-0 z-10 bg-zinc-50 px-3 py-2.5 text-xs text-zinc-500 sm:text-sm dark:bg-zinc-950">
                     {key ? <MetricLabel k={key}>{label}</MetricLabel> : label}
                   </td>
                   {values.map((v, i) => {

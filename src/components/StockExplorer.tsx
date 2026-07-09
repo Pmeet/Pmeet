@@ -82,18 +82,18 @@ export default function StockExplorer() {
   };
 
   const selectCls =
-    "rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900";
+    "shrink-0 rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900";
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => resetPage(setQ)(e.target.value)}
-          placeholder="Filter by name, symbol, sector…"
-          className={`${selectCls} min-w-48 flex-1`}
-        />
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => resetPage(setQ)(e.target.value)}
+        placeholder="Filter by name, symbol, sector…"
+        className="mb-2 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+      />
+      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         <select value={sector} onChange={(e) => resetPage(setSector)(e.target.value)} className={selectCls}>
           <option value="">All sectors</option>
           {meta?.sectors.map((s) => (
@@ -124,49 +124,80 @@ export default function StockExplorer() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-        <table className="w-full min-w-[640px] text-sm">
-          <thead className="bg-zinc-100 text-left text-xs uppercase text-zinc-500 dark:bg-zinc-900">
-            <tr>
-              <th className="px-3 py-2.5">Stock</th>
-              <th className="px-3 py-2.5"><MetricLabel k="sector">Sector</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="price">Price</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="changePct">Change</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="volume">Volume</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="pe">P/E</MetricLabel></th>
-              <th className="px-3 py-2.5" />
-            </tr>
-          </thead>
-          <tbody>
-            {!data && !error && (
-              <tr><td colSpan={7} className="px-3 py-8 text-center text-zinc-500">Loading…</td></tr>
-            )}
-            {data?.items.length === 0 && (
-              <tr><td colSpan={7} className="px-3 py-8 text-center text-zinc-500">No stocks match these filters.</td></tr>
-            )}
-            {data?.items.map((s) => (
-              <tr key={s.symbol} className="border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
-                <td className="px-3 py-2.5">
-                  <Link href={`/stock/${s.symbol}`} className="block">
-                    <span className="font-semibold">{s.symbol}</span>
-                    <span className="block max-w-56 truncate text-xs text-zinc-500">{s.name}</span>
-                  </Link>
-                </td>
-                <td className="max-w-40 truncate px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{s.sector}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{formatInr(s.price)}</td>
-                <td className={`px-3 py-2.5 text-right font-medium ${changeColor(s.changePct)}`}>
+      {!data && !error && <p className="py-8 text-center text-sm text-zinc-500">Loading…</p>}
+      {data?.items.length === 0 && (
+        <p className="py-8 text-center text-sm text-zinc-500">No stocks match these filters.</p>
+      )}
+
+      {/* Mobile: card list — everything visible, no horizontal scroll */}
+      {data && data.items.length > 0 && (
+        <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 md:hidden dark:divide-zinc-800 dark:border-zinc-800">
+          {data.items.map((s) => (
+            <li key={s.symbol} className="flex items-center gap-2 px-3 py-3">
+              <Link href={`/stock/${s.symbol}`} className="min-w-0 flex-1">
+                <div className="flex items-baseline gap-2">
+                  <span className="truncate text-sm font-semibold">{s.symbol}</span>
+                  <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium uppercase text-zinc-500 dark:bg-zinc-800">
+                    {s.capBucket}
+                  </span>
+                </div>
+                <p className="truncate text-xs text-zinc-500">{s.name}</p>
+                <p className="mt-0.5 truncate text-[11px] text-zinc-400">
+                  {s.sector} · Vol {formatVolume(s.volume)} · P/E {s.pe?.toFixed(1) ?? "—"}
+                </p>
+              </Link>
+              <Link href={`/stock/${s.symbol}`} className="shrink-0 text-right">
+                <p className="text-sm font-semibold">{formatInr(s.price)}</p>
+                <p className={`text-xs font-medium ${changeColor(s.changePct)}`}>
                   {formatPct(s.changePct)}
-                </td>
-                <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{formatVolume(s.volume)}</td>
-                <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{s.pe?.toFixed(1) ?? "—"}</td>
-                <td className="px-2 py-2.5 text-right">
-                  <WatchButton compact kind="stock" id={s.symbol} title={`${s.symbol} · ${s.name}`} subtitle={s.sector} />
-                </td>
+                </p>
+              </Link>
+              <WatchButton compact kind="stock" id={s.symbol} title={`${s.symbol} · ${s.name}`} subtitle={s.sector} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Desktop: full table */}
+      {data && data.items.length > 0 && (
+        <div className="hidden overflow-x-auto rounded-lg border border-zinc-200 md:block dark:border-zinc-800">
+          <table className="w-full min-w-[640px] text-sm">
+            <thead className="bg-zinc-100 text-left text-xs uppercase text-zinc-500 dark:bg-zinc-900">
+              <tr>
+                <th className="px-3 py-2.5">Stock</th>
+                <th className="px-3 py-2.5"><MetricLabel k="sector">Sector</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="price">Price</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="changePct">Change</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="volume">Volume</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="pe">P/E</MetricLabel></th>
+                <th className="px-3 py-2.5" />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {data.items.map((s) => (
+                <tr key={s.symbol} className="border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
+                  <td className="px-3 py-2.5">
+                    <Link href={`/stock/${s.symbol}`} className="block">
+                      <span className="font-semibold">{s.symbol}</span>
+                      <span className="block max-w-56 truncate text-xs text-zinc-500">{s.name}</span>
+                    </Link>
+                  </td>
+                  <td className="max-w-40 truncate px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{s.sector}</td>
+                  <td className="px-3 py-2.5 text-right font-medium">{formatInr(s.price)}</td>
+                  <td className={`px-3 py-2.5 text-right font-medium ${changeColor(s.changePct)}`}>
+                    {formatPct(s.changePct)}
+                  </td>
+                  <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{formatVolume(s.volume)}</td>
+                  <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{s.pe?.toFixed(1) ?? "—"}</td>
+                  <td className="px-2 py-2.5 text-right">
+                    <WatchButton compact kind="stock" id={s.symbol} title={`${s.symbol} · ${s.name}`} subtitle={s.sector} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {data && <Pager page={data.page} pageSize={data.pageSize} total={data.total} onPage={setPage} />}
     </div>

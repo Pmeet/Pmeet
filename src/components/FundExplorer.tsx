@@ -80,18 +80,18 @@ export default function FundExplorer() {
   };
 
   const selectCls =
-    "rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900";
+    "shrink-0 rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900";
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => resetPage(setQ)(e.target.value)}
-          placeholder="Filter by scheme, AMC, sub-category…"
-          className={`${selectCls} min-w-48 flex-1`}
-        />
+      <input
+        type="search"
+        value={q}
+        onChange={(e) => resetPage(setQ)(e.target.value)}
+        placeholder="Filter by scheme, AMC, sub-category…"
+        className="mb-2 w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
+      />
+      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
         <select value={category} onChange={(e) => resetPage(setCategory)(e.target.value)} className={selectCls}>
           <option value="">All categories</option>
           {meta?.categories.map((c) => (
@@ -144,51 +144,82 @@ export default function FundExplorer() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-lg border border-zinc-200 dark:border-zinc-800">
-        <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-zinc-100 text-left text-xs uppercase text-zinc-500 dark:bg-zinc-900">
-            <tr>
-              <th className="px-3 py-2.5">Scheme</th>
-              <th className="px-3 py-2.5"><MetricLabel k="category">Category</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="nav">NAV</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="aumCr">AUM</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="returns1y">1Y</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="returns3y">3Y</MetricLabel></th>
-              <th className="px-3 py-2.5 text-right"><MetricLabel k="returns5y">5Y</MetricLabel></th>
-              <th className="px-3 py-2.5"><MetricLabel k="risk">Risk</MetricLabel></th>
-              <th className="px-3 py-2.5" />
-            </tr>
-          </thead>
-          <tbody>
-            {!data && !error && (
-              <tr><td colSpan={9} className="px-3 py-8 text-center text-zinc-500">Loading…</td></tr>
-            )}
-            {data?.items.length === 0 && (
-              <tr><td colSpan={9} className="px-3 py-8 text-center text-zinc-500">No funds match these filters.</td></tr>
-            )}
-            {data?.items.map((f) => (
-              <tr key={f.schemeCode} className="border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
-                <td className="px-3 py-2.5">
-                  <Link href={`/fund/${f.schemeCode}`} className="block">
-                    <span className="block max-w-64 truncate font-medium">{f.schemeName}</span>
-                    <span className="block text-xs text-zinc-500">{f.amc}</span>
-                  </Link>
-                </td>
-                <td className="max-w-36 truncate px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{f.subCategory}</td>
-                <td className="px-3 py-2.5 text-right font-medium">{formatInr(f.nav)}</td>
-                <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{formatCrore(f.aumCr)}</td>
-                <td className={`px-3 py-2.5 text-right font-medium ${changeColor(f.returns1y)}`}>{formatPct(f.returns1y, false)}</td>
-                <td className={`px-3 py-2.5 text-right ${changeColor(f.returns3y)}`}>{formatPct(f.returns3y, false)}</td>
-                <td className={`px-3 py-2.5 text-right ${changeColor(f.returns5y)}`}>{formatPct(f.returns5y, false)}</td>
-                <td className="px-3 py-2.5 text-xs text-zinc-600 dark:text-zinc-400">{f.risk}</td>
-                <td className="px-2 py-2.5 text-right">
-                  <WatchButton compact kind="fund" id={f.schemeCode} title={f.schemeName} subtitle={`${f.amc} · ${f.subCategory}`} />
-                </td>
+      {!data && !error && <p className="py-8 text-center text-sm text-zinc-500">Loading…</p>}
+      {data?.items.length === 0 && (
+        <p className="py-8 text-center text-sm text-zinc-500">No funds match these filters.</p>
+      )}
+
+      {/* Mobile: card list — key metrics visible without horizontal scroll */}
+      {data && data.items.length > 0 && (
+        <ul className="divide-y divide-zinc-100 rounded-lg border border-zinc-200 md:hidden dark:divide-zinc-800 dark:border-zinc-800">
+          {data.items.map((f) => (
+            <li key={f.schemeCode} className="flex items-center gap-2 px-3 py-3">
+              <Link href={`/fund/${f.schemeCode}`} className="min-w-0 flex-1">
+                <p className="line-clamp-2 text-sm font-medium leading-snug">{f.schemeName}</p>
+                <p className="mt-0.5 truncate text-xs text-zinc-500">
+                  {f.subCategory} · {formatCrore(f.aumCr)}
+                </p>
+                <p className="mt-0.5 truncate text-[11px] text-zinc-400">
+                  NAV {formatInr(f.nav)} · {f.risk}
+                </p>
+              </Link>
+              <Link href={`/fund/${f.schemeCode}`} className="shrink-0 text-right">
+                <p className={`text-sm font-semibold ${changeColor(f.returns1y)}`}>
+                  {formatPct(f.returns1y, false)}
+                </p>
+                <p className="text-[11px] text-zinc-400">1Y return</p>
+                <p className={`mt-0.5 text-xs ${changeColor(f.returns3y)}`}>
+                  {formatPct(f.returns3y, false)} <span className="text-zinc-400">3Y</span>
+                </p>
+              </Link>
+              <WatchButton compact kind="fund" id={f.schemeCode} title={f.schemeName} subtitle={`${f.amc} · ${f.subCategory}`} />
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Desktop: full table */}
+      {data && data.items.length > 0 && (
+        <div className="hidden overflow-x-auto rounded-lg border border-zinc-200 md:block dark:border-zinc-800">
+          <table className="w-full min-w-[720px] text-sm">
+            <thead className="bg-zinc-100 text-left text-xs uppercase text-zinc-500 dark:bg-zinc-900">
+              <tr>
+                <th className="px-3 py-2.5">Scheme</th>
+                <th className="px-3 py-2.5"><MetricLabel k="category">Category</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="nav">NAV</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="aumCr">AUM</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="returns1y">1Y</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="returns3y">3Y</MetricLabel></th>
+                <th className="px-3 py-2.5 text-right"><MetricLabel k="returns5y">5Y</MetricLabel></th>
+                <th className="px-3 py-2.5"><MetricLabel k="risk">Risk</MetricLabel></th>
+                <th className="px-3 py-2.5" />
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {data.items.map((f) => (
+                <tr key={f.schemeCode} className="border-t border-zinc-100 hover:bg-zinc-50 dark:border-zinc-800 dark:hover:bg-zinc-900">
+                  <td className="px-3 py-2.5">
+                    <Link href={`/fund/${f.schemeCode}`} className="block">
+                      <span className="block max-w-64 truncate font-medium">{f.schemeName}</span>
+                      <span className="block text-xs text-zinc-500">{f.amc}</span>
+                    </Link>
+                  </td>
+                  <td className="max-w-36 truncate px-3 py-2.5 text-zinc-600 dark:text-zinc-400">{f.subCategory}</td>
+                  <td className="px-3 py-2.5 text-right font-medium">{formatInr(f.nav)}</td>
+                  <td className="px-3 py-2.5 text-right text-zinc-600 dark:text-zinc-400">{formatCrore(f.aumCr)}</td>
+                  <td className={`px-3 py-2.5 text-right font-medium ${changeColor(f.returns1y)}`}>{formatPct(f.returns1y, false)}</td>
+                  <td className={`px-3 py-2.5 text-right ${changeColor(f.returns3y)}`}>{formatPct(f.returns3y, false)}</td>
+                  <td className={`px-3 py-2.5 text-right ${changeColor(f.returns5y)}`}>{formatPct(f.returns5y, false)}</td>
+                  <td className="px-3 py-2.5 text-xs text-zinc-600 dark:text-zinc-400">{f.risk}</td>
+                  <td className="px-2 py-2.5 text-right">
+                    <WatchButton compact kind="fund" id={f.schemeCode} title={f.schemeName} subtitle={`${f.amc} · ${f.subCategory}`} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {data && <Pager page={data.page} pageSize={data.pageSize} total={data.total} onPage={setPage} />}
     </div>
