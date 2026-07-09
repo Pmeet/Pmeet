@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/refresh?source=all",
+      "schedule": "30 12 * * 1-5"
+    }
+  ]
+}

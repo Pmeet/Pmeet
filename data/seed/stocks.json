@@ -1,0 +1,674 @@
+[
+  {
+    "symbol": "RELIANCE",
+    "name": "Reliance Industries Ltd",
+    "sector": "Oil Gas & Consumable Fuels",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 3125.4,
+    "changePct": 0.62,
+    "volume": 6210000,
+    "pe": 27.8,
+    "yearHigh": 3310,
+    "yearLow": 2540.2,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "TCS",
+    "name": "Tata Consultancy Services Ltd",
+    "sector": "Information Technology",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 4210.9,
+    "changePct": -0.35,
+    "volume": 1840000,
+    "pe": 30.2,
+    "yearHigh": 4585,
+    "yearLow": 3591.5,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "HDFCBANK",
+    "name": "HDFC Bank Ltd",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1745.2,
+    "changePct": 0.88,
+    "volume": 9530000,
+    "pe": 19.4,
+    "yearHigh": 1880,
+    "yearLow": 1426.8,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ICICIBANK",
+    "name": "ICICI Bank Ltd",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1288.6,
+    "changePct": 1.12,
+    "volume": 7420000,
+    "pe": 18.9,
+    "yearHigh": 1362,
+    "yearLow": 1051,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "INFY",
+    "name": "Infosys Ltd",
+    "sector": "Information Technology",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1712.3,
+    "changePct": -0.58,
+    "volume": 4170000,
+    "pe": 26.1,
+    "yearHigh": 2006.5,
+    "yearLow": 1358.4,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "BHARTIARTL",
+    "name": "Bharti Airtel Ltd",
+    "sector": "Telecommunication",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1620.5,
+    "changePct": 0.41,
+    "volume": 3390000,
+    "pe": 71.2,
+    "yearHigh": 1779,
+    "yearLow": 1219.1,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "SBIN",
+    "name": "State Bank of India",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 872.4,
+    "changePct": 1.35,
+    "volume": 12860000,
+    "pe": 10.7,
+    "yearHigh": 912,
+    "yearLow": 680.1,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ITC",
+    "name": "ITC Ltd",
+    "sector": "Fast Moving Consumer Goods",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 468.9,
+    "changePct": 0.15,
+    "volume": 8850000,
+    "pe": 27.3,
+    "yearHigh": 528.5,
+    "yearLow": 399.3,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "HINDUNILVR",
+    "name": "Hindustan Unilever Ltd",
+    "sector": "Fast Moving Consumer Goods",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 2698.1,
+    "changePct": -0.22,
+    "volume": 1240000,
+    "pe": 61.5,
+    "yearHigh": 3035,
+    "yearLow": 2172,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "LT",
+    "name": "Larsen & Toubro Ltd",
+    "sector": "Construction",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 3845.7,
+    "changePct": 0.94,
+    "volume": 1580000,
+    "pe": 37.9,
+    "yearHigh": 3963,
+    "yearLow": 3175,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "BAJFINANCE",
+    "name": "Bajaj Finance Ltd",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 7480.3,
+    "changePct": 1.65,
+    "volume": 890000,
+    "pe": 33.6,
+    "yearHigh": 7830,
+    "yearLow": 6187.8,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "MARUTI",
+    "name": "Maruti Suzuki India Ltd",
+    "sector": "Automobile and Auto Components",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 13120,
+    "changePct": 0.48,
+    "volume": 320000,
+    "pe": 30.8,
+    "yearHigh": 13680,
+    "yearLow": 10725,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "SUNPHARMA",
+    "name": "Sun Pharmaceutical Industries Ltd",
+    "sector": "Healthcare",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1789.6,
+    "changePct": -0.74,
+    "volume": 1910000,
+    "pe": 38.2,
+    "yearHigh": 1960.4,
+    "yearLow": 1435,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "KOTAKBANK",
+    "name": "Kotak Mahindra Bank Ltd",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1975.8,
+    "changePct": 0.29,
+    "volume": 2260000,
+    "pe": 21.5,
+    "yearHigh": 2064,
+    "yearLow": 1631,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "TITAN",
+    "name": "Titan Company Ltd",
+    "sector": "Consumer Durables",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 3510.2,
+    "changePct": -1.05,
+    "volume": 970000,
+    "pe": 89.4,
+    "yearHigh": 3887,
+    "yearLow": 2925,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "TATAMOTORS",
+    "name": "Tata Motors Ltd",
+    "sector": "Automobile and Auto Components",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 985.4,
+    "changePct": 2.18,
+    "volume": 14830000,
+    "pe": 8.9,
+    "yearHigh": 1179,
+    "yearLow": 718.6,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "AXISBANK",
+    "name": "Axis Bank Ltd",
+    "sector": "Financial Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1198.7,
+    "changePct": 0.76,
+    "volume": 5840000,
+    "pe": 13.8,
+    "yearHigh": 1339.6,
+    "yearLow": 995.7,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "NTPC",
+    "name": "NTPC Ltd",
+    "sector": "Power",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 398.2,
+    "changePct": 0.53,
+    "volume": 10270000,
+    "pe": 17.4,
+    "yearHigh": 448.4,
+    "yearLow": 292.8,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ONGC",
+    "name": "Oil & Natural Gas Corporation Ltd",
+    "sector": "Oil Gas & Consumable Fuels",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 268.5,
+    "changePct": -0.31,
+    "volume": 9620000,
+    "pe": 8.1,
+    "yearHigh": 345,
+    "yearLow": 225.1,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "WIPRO",
+    "name": "Wipro Ltd",
+    "sector": "Information Technology",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 512.6,
+    "changePct": -0.89,
+    "volume": 5480000,
+    "pe": 24.7,
+    "yearHigh": 620,
+    "yearLow": 425,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "HCLTECH",
+    "name": "HCL Technologies Ltd",
+    "sector": "Information Technology",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1698.4,
+    "changePct": 0.12,
+    "volume": 2130000,
+    "pe": 27.5,
+    "yearHigh": 2012.2,
+    "yearLow": 1302,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "POWERGRID",
+    "name": "Power Grid Corporation of India Ltd",
+    "sector": "Power",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 328.9,
+    "changePct": 0.67,
+    "volume": 8740000,
+    "pe": 18.6,
+    "yearHigh": 366.2,
+    "yearLow": 274.5,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ULTRACEMCO",
+    "name": "UltraTech Cement Ltd",
+    "sector": "Construction Materials",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 11890.5,
+    "changePct": 0.83,
+    "volume": 180000,
+    "pe": 52.3,
+    "yearHigh": 12338,
+    "yearLow": 9250,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ASIANPAINT",
+    "name": "Asian Paints Ltd",
+    "sector": "Consumer Durables",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 2385.1,
+    "changePct": -0.46,
+    "volume": 1120000,
+    "pe": 54.8,
+    "yearHigh": 3086,
+    "yearLow": 2124.8,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "JSWSTEEL",
+    "name": "JSW Steel Ltd",
+    "sector": "Metals & Mining",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 985.3,
+    "changePct": 1.24,
+    "volume": 2860000,
+    "pe": 32.1,
+    "yearHigh": 1049,
+    "yearLow": 823.8,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "TATASTEEL",
+    "name": "Tata Steel Ltd",
+    "sector": "Metals & Mining",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 158.7,
+    "changePct": 1.87,
+    "volume": 41250000,
+    "pe": 51.4,
+    "yearHigh": 184.6,
+    "yearLow": 122.6,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "COALINDIA",
+    "name": "Coal India Ltd",
+    "sector": "Oil Gas & Consumable Fuels",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 412.8,
+    "changePct": -0.18,
+    "volume": 7690000,
+    "pe": 7.2,
+    "yearHigh": 543.6,
+    "yearLow": 349.2,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "NESTLEIND",
+    "name": "Nestle India Ltd",
+    "sector": "Fast Moving Consumer Goods",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 2465.3,
+    "changePct": 0.09,
+    "volume": 460000,
+    "pe": 74.1,
+    "yearHigh": 2778,
+    "yearLow": 2110,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ADANIPORTS",
+    "name": "Adani Ports and Special Economic Zone Ltd",
+    "sector": "Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1385.9,
+    "changePct": 1.42,
+    "volume": 3170000,
+    "pe": 27.9,
+    "yearHigh": 1621.4,
+    "yearLow": 995.7,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "DRREDDY",
+    "name": "Dr. Reddy's Laboratories Ltd",
+    "sector": "Healthcare",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY 50"
+    ],
+    "price": 1345.6,
+    "changePct": -0.62,
+    "volume": 1490000,
+    "pe": 19.3,
+    "yearHigh": 1420.1,
+    "yearLow": 1092,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "TRENT",
+    "name": "Trent Ltd",
+    "sector": "Consumer Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY NEXT 50"
+    ],
+    "price": 6120.7,
+    "changePct": 2.35,
+    "volume": 780000,
+    "pe": 102.6,
+    "yearHigh": 8345,
+    "yearLow": 4488,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "DMART",
+    "name": "Avenue Supermarts Ltd",
+    "sector": "Consumer Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY NEXT 50"
+    ],
+    "price": 4385.2,
+    "changePct": 0.57,
+    "volume": 290000,
+    "pe": 98.3,
+    "yearHigh": 5484.9,
+    "yearLow": 3399,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ZOMATO",
+    "name": "Eternal Ltd",
+    "sector": "Consumer Services",
+    "capBucket": "large",
+    "indices": [
+      "NIFTY NEXT 50"
+    ],
+    "price": 268.4,
+    "changePct": 3.12,
+    "volume": 38560000,
+    "pe": 312.5,
+    "yearHigh": 304.7,
+    "yearLow": 146.3,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "PERSISTENT",
+    "name": "Persistent Systems Ltd",
+    "sector": "Information Technology",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 5480.6,
+    "changePct": 1.08,
+    "volume": 420000,
+    "pe": 58.7,
+    "yearHigh": 6788.9,
+    "yearLow": 4148.7,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "FEDERALBNK",
+    "name": "The Federal Bank Ltd",
+    "sector": "Financial Services",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 218.4,
+    "changePct": 0.92,
+    "volume": 14520000,
+    "pe": 12.3,
+    "yearHigh": 232.9,
+    "yearLow": 171,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "VOLTAS",
+    "name": "Voltas Ltd",
+    "sector": "Consumer Durables",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 1485.3,
+    "changePct": -1.28,
+    "volume": 1260000,
+    "pe": 63.2,
+    "yearHigh": 1946,
+    "yearLow": 1135.5,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "CUMMINSIND",
+    "name": "Cummins India Ltd",
+    "sector": "Capital Goods",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 3320.8,
+    "changePct": 0.74,
+    "volume": 380000,
+    "pe": 46.9,
+    "yearHigh": 3773,
+    "yearLow": 2580,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "AUROPHARMA",
+    "name": "Aurobindo Pharma Ltd",
+    "sector": "Healthcare",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 1245.7,
+    "changePct": -0.41,
+    "volume": 1640000,
+    "pe": 20.1,
+    "yearHigh": 1592,
+    "yearLow": 1004.1,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "ASHOKLEY",
+    "name": "Ashok Leyland Ltd",
+    "sector": "Capital Goods",
+    "capBucket": "mid",
+    "indices": [
+      "NIFTY MIDCAP 50"
+    ],
+    "price": 245.6,
+    "changePct": 1.53,
+    "volume": 18790000,
+    "pe": 24.6,
+    "yearHigh": 264.7,
+    "yearLow": 157.6,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "KFINTECH",
+    "name": "KFin Technologies Ltd",
+    "sector": "Financial Services",
+    "capBucket": "small",
+    "indices": [
+      "NIFTY SMLCAP 50"
+    ],
+    "price": 1185.4,
+    "changePct": 2.04,
+    "volume": 870000,
+    "pe": 55.2,
+    "yearHigh": 1640,
+    "yearLow": 825,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "RADICO",
+    "name": "Radico Khaitan Ltd",
+    "sector": "Fast Moving Consumer Goods",
+    "capBucket": "small",
+    "indices": [
+      "NIFTY SMLCAP 50"
+    ],
+    "price": 2385.6,
+    "changePct": 0.86,
+    "volume": 340000,
+    "pe": 92.8,
+    "yearHigh": 2637,
+    "yearLow": 1517.2,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  },
+  {
+    "symbol": "CAMS",
+    "name": "Computer Age Management Services Ltd",
+    "sector": "Financial Services",
+    "capBucket": "small",
+    "indices": [
+      "NIFTY SMLCAP 50"
+    ],
+    "price": 4120.3,
+    "changePct": -0.53,
+    "volume": 210000,
+    "pe": 47.3,
+    "yearHigh": 5367,
+    "yearLow": 3029,
+    "lastUpdated": "2026-07-08T12:30:00.000Z"
+  }
+]
