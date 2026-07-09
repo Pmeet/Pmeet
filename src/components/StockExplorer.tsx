@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { changeColor, formatInr, formatPct, formatVolume } from "@/lib/format";
+import { isMarketOpen } from "@/lib/market";
 import type { Paged, Stock } from "@/lib/types";
+import LiveIndicator from "./LiveIndicator";
 import { MetricLabel } from "./Metric";
 import Pager from "./Pager";
 import WatchButton from "./WatchButton";
@@ -41,12 +43,24 @@ export default function StockExplorer() {
   const [data, setData] = useState<Paged<Stock> | null>(null);
   const [meta, setMeta] = useState<Meta | null>(null);
   const [error, setError] = useState("");
+  const [tick, setTick] = useState(0);
 
   useEffect(() => {
     fetch("/api/meta")
       .then((r) => r.json())
       .then(setMeta)
       .catch(() => {});
+  }, []);
+
+  // Poll for fresh quotes every minute while the market is open and the tab
+  // is visible; each request also lets the server refresh from NSE if stale.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (document.visibilityState === "visible" && isMarketOpen()) {
+        setTick((t) => t + 1);
+      }
+    }, 60_000);
+    return () => clearInterval(id);
   }, []);
 
   useEffect(() => {
@@ -74,12 +88,18 @@ export default function StockExplorer() {
       clearTimeout(t);
       ctrl.abort();
     };
-  }, [q, sector, cap, index, sort, page]);
+  }, [q, sector, cap, index, sort, page, tick]);
 
   const resetPage = <T,>(setter: (v: T) => void) => (v: T) => {
     setter(v);
     setPage(1);
   };
+
+  const newestUpdate =
+    data?.items.reduce<string | null>(
+      (max, s) => (max === null || s.lastUpdated > max ? s.lastUpdated : max),
+      null
+    ) ?? null;
 
   const selectCls =
     "shrink-0 rounded-md border border-zinc-300 bg-white px-2.5 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900";
@@ -125,6 +145,11 @@ export default function StockExplorer() {
       )}
 
       {!data && !error && <p className="py-8 text-center text-sm text-zinc-500">Loading…</p>}
+      {data && data.items.length > 0 && (
+        <div className="mb-2 flex justify-end">
+          <LiveIndicator lastUpdated={newestUpdate} />
+        </div>
+      )}
       {data?.items.length === 0 && (
         <p className="py-8 text-center text-sm text-zinc-500">No stocks match these filters.</p>
       )}

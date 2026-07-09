@@ -1,11 +1,16 @@
 import Link from "next/link";
+import { after } from "next/server";
+import AutoRefresh from "@/components/AutoRefresh";
+import LiveIndicator from "@/components/LiveIndicator";
 import SearchBar from "@/components/SearchBar";
 import { changeColor, formatCrore, formatInr, formatPct } from "@/lib/format";
+import { refreshStocksIfStale } from "@/lib/live";
 import { getFunds, getStocks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  after(() => refreshStocksIfStale());
   const [stocks, funds] = await Promise.all([getStocks(), getFunds()]);
 
   const movers = [...stocks]
@@ -18,9 +23,14 @@ export default async function HomePage() {
     .sort((a, b) => (b.returns1y ?? 0) - (a.returns1y ?? 0))
     .slice(0, 5);
   const sectors = [...new Set(stocks.map((s) => s.sector))].filter((s) => s !== "Unknown");
+  const newestUpdate = stocks.reduce<string | null>(
+    (max, s) => (max === null || s.lastUpdated > max ? s.lastUpdated : max),
+    null
+  );
 
   return (
     <div>
+      <AutoRefresh />
       <section className="py-8 text-center sm:py-12">
         <h1 className="mb-2 text-3xl font-bold tracking-tight sm:text-4xl">
           Research Indian stocks & mutual funds, free.
@@ -35,6 +45,9 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <div className="mb-2 flex justify-end">
+        <LiveIndicator lastUpdated={newestUpdate} />
+      </div>
       <section className="mb-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <MoverCard title="Top gainers today" items={gainers.map((s) => ({
           href: `/stock/${s.symbol}`, label: s.symbol, sub: s.sector,

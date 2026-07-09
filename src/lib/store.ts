@@ -11,7 +11,9 @@ import type { Fund, RefreshAudit, Stock } from "./types";
  *      is usable with zero configuration and when live sources are down.
  */
 
-const CACHE_TTL_MS = 5 * 60 * 1000;
+// Short TTL so live-refreshed quotes propagate across serverless instances
+// (each instance re-reads the DB at most once a minute).
+const CACHE_TTL_MS = 60 * 1000;
 
 interface Cache {
   stocks: { data: Stocks; at: number } | null;

@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
+import AutoRefresh from "@/components/AutoRefresh";
+import LiveIndicator from "@/components/LiveIndicator";
 import { MetricRow } from "@/components/Metric";
 import WatchButton from "@/components/WatchButton";
 import { changeColor, formatDate, formatInr, formatPct, formatVolume } from "@/lib/format";
+import { refreshStocksIfStale } from "@/lib/live";
 import { getStocks } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +17,7 @@ export default async function StockPage({
   params: Promise<{ symbol: string }>;
 }) {
   const { symbol } = await params;
+  after(() => refreshStocksIfStale());
   const stocks = await getStocks();
   const stock = stocks.find((s) => s.symbol.toUpperCase() === decodeURIComponent(symbol).toUpperCase());
   if (!stock) notFound();
@@ -23,6 +28,7 @@ export default async function StockPage({
 
   return (
     <div className="mx-auto max-w-2xl">
+      <AutoRefresh />
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">{stock.symbol}</h1>
@@ -36,6 +42,7 @@ export default async function StockPage({
           <p className={`text-sm font-medium ${changeColor(stock.changePct)}`}>
             {formatPct(stock.changePct)} today
           </p>
+          <LiveIndicator lastUpdated={stock.lastUpdated} />
         </div>
       </div>
 

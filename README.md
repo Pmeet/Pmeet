@@ -106,6 +106,25 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 `vercel.json` schedules a weekday refresh at 12:30 UTC (6 pm IST, after AMFI publishes
 daily NAVs).
 
+### Live stock quotes during market hours
+
+Stock prices update near-live (default: at most 3 minutes old) while NSE is open
+(09:15–15:30 IST, Mon–Fri), without needing high-frequency crons:
+
+- **Server**: any stock request during market hours checks data age; if stale, a
+  background refresh (Next.js `after()`) pulls fresh NSE quotes once — with per-instance
+  locking and a 90-second attempt backoff so traffic spikes can't stampede NSE.
+- **Client**: stock lists and detail pages re-poll every 60 seconds while the market is
+  open and the tab is visible, and show a pulsing **Live** badge with the quote time
+  (IST). When the market is closed, polling stops and the badge shows "Market closed".
+- A 15-minute grace window after the close captures closing prices.
+- Tune with `LIVE_REFRESH_SECONDS`; list NSE holidays in `NSE_HOLIDAYS` to skip polling.
+
+This is polling of NSE's public API, not exchange tick data — quotes can lag by a couple
+of minutes and NSE may throttle data-center IPs. When a refresh fails, the app keeps
+serving the last good data, the failure lands in the audit log, and the badge's
+timestamp makes the data age visible.
+
 Known constraint: NSE's API sits behind a cookie handshake and rate-limits aggressively
 from data-center IPs. The fetcher does the handshake and degrades gracefully (partial
 data + audit entry); if it is blocked entirely, the app keeps serving the last good data

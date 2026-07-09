@@ -16,4 +16,11 @@ export const config = {
     .filter(Boolean),
   mfHistoryUrl: process.env.MF_HISTORY_URL || "",
   cronSecret: process.env.CRON_SECRET || "",
+  /** How old stock quotes may get during market hours before a refresh. */
+  liveRefreshSeconds: Number(process.env.LIVE_REFRESH_SECONDS || 180),
+  /** NSE trading holidays (YYYY-MM-DD, comma-separated) to skip polling on. */
+  nseHolidays: (process.env.NSE_HOLIDAYS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
 };
